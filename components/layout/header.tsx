@@ -84,6 +84,14 @@ export function Header() {
             : "border-b border-transparent bg-gradient-to-b from-graphite/70 to-transparent"
         }`}
       >
+        {siteConfig.preparedFor && (
+          <p className="flex h-7 items-center justify-center bg-copper px-3 text-center text-[12px] leading-tight font-semibold text-graphite">
+            <span className="truncate">
+              Maquette non officielle préparée pour {siteConfig.preparedFor}
+              <span className="hidden sm:inline"> : véhicules, prix et textes d'exemple</span>
+            </span>
+          </p>
+        )}
         <div className="container-site flex h-[72px] items-center justify-between gap-6">
           <Logo />
 
@@ -162,7 +170,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 flex flex-col bg-graphite pt-[72px] text-ivory lg:hidden"
+            className={`fixed inset-0 z-40 flex flex-col bg-graphite text-ivory lg:hidden ${siteConfig.preparedFor ? "pt-[100px]" : "pt-[72px]"}`}
           >
             <nav aria-label="Navigation mobile" className="container-site flex-1 overflow-y-auto py-6">
               <ul className="divide-y divide-anthracite-line border-y border-anthracite-line">

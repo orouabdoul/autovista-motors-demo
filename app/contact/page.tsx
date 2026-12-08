@@ -82,15 +82,17 @@ export default function ContactPage() {
                   </a>
                 </div>
               </li>
-              <li className="flex gap-3.5 py-4">
-                <Mail size={19} className="mt-0.5 shrink-0 text-copper-ink" aria-hidden />
-                <div>
-                  <p className="font-semibold">E-mail</p>
-                  <a href={`mailto:${contact.email}`} className="break-all text-steel hover:text-graphite">
-                    {contact.email}
-                  </a>
-                </div>
-              </li>
+              {contact.email && (
+                <li className="flex gap-3.5 py-4">
+                  <Mail size={19} className="mt-0.5 shrink-0 text-copper-ink" aria-hidden />
+                  <div>
+                    <p className="font-semibold">E-mail</p>
+                    <a href={`mailto:${contact.email}`} className="break-all text-steel hover:text-graphite">
+                      {contact.email}
+                    </a>
+                  </div>
+                </li>
+              )}
               <li className="flex gap-3.5 py-4">
                 <Clock size={19} className="mt-0.5 shrink-0 text-copper-ink" aria-hidden />
                 <div className="w-full">
@@ -106,7 +108,11 @@ export default function ContactPage() {
                 </div>
               </li>
             </ul>
-            <DemoNotice className="mt-6">Adresse, téléphone et e-mail de démonstration, à remplacer dans la configuration du site.</DemoNotice>
+            <DemoNotice className="mt-6">
+              {siteConfig.preparedFor
+                ? "Coordonnées reprises des annuaires publics ; horaires indicatifs, à confirmer ensemble."
+                : "Adresse, téléphone et e-mail de démonstration, à remplacer dans la configuration du site."}
+            </DemoNotice>
           </div>
 
           <div className="space-y-16 lg:col-span-8">

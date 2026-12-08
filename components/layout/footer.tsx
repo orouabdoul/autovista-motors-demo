@@ -98,12 +98,14 @@ export function Footer() {
                   {contact.phoneDisplay}
                 </a>
               </li>
-              <li className="flex gap-3">
-                <Mail size={17} className="mt-0.5 shrink-0 text-copper" aria-hidden />
-                <a href={`mailto:${contact.email}`} className="break-all hover:text-copper">
-                  {contact.email}
-                </a>
-              </li>
+              {contact.email && (
+                <li className="flex gap-3">
+                  <Mail size={17} className="mt-0.5 shrink-0 text-copper" aria-hidden />
+                  <a href={`mailto:${contact.email}`} className="break-all hover:text-copper">
+                    {contact.email}
+                  </a>
+                </li>
+              )}
               <li className="flex gap-3">
                 <Clock size={17} className="mt-0.5 shrink-0 text-copper" aria-hidden />
                 <span className="space-y-0.5">

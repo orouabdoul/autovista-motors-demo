@@ -22,6 +22,13 @@ export default function LegalPage() {
                 prix, kilométrages, couleurs, localisations, équipements, membres de l'équipe et coordonnées affichés sont
                 fictifs. Aucune annonce ne correspond à un véhicule disponible à la vente.
               </p>
+              {siteConfig.preparedFor && (
+                <p className="mt-3">
+                  Cette maquette a été préparée pour {siteConfig.preparedFor} par {siteConfig.credit.name} afin de lui
+                  présenter un projet de site. Ce n'est pas le site officiel de {siteConfig.preparedFor}. Seules ses
+                  coordonnées, reprises des annuaires publics, sont réelles.
+                </p>
+              )}
               <p className="mt-3">
                 Les caractéristiques techniques renseignées (cylindrée, puissance, dimensions) reprennent les données
                 publiées par les constructeurs pour la motorisation indiquée. Lorsqu'une donnée n'est pas confirmée, elle
@@ -54,7 +61,7 @@ export default function LegalPage() {
             <h2 className="text-2xl font-semibold text-graphite [font-stretch:115%]">Éditeur</h2>
             <p className="mt-4">
               {siteConfig.name}, {siteConfig.contact.addressLine}, {siteConfig.contact.city}, {siteConfig.contact.country}.
-              Contact : {siteConfig.contact.email}.
+              Contact : {siteConfig.contact.email || siteConfig.contact.phoneDisplay}.
             </p>
           </div>
         </div>

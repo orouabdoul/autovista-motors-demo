@@ -43,7 +43,10 @@ export function DemoPitch() {
   };
 
   const { credit } = siteConfig;
-  const message = `Bonjour ${credit.name}, j'ai vu la démo ${siteConfig.name}. Je voudrais le même site pour ma concession.`;
+  const forDealer = siteConfig.preparedFor;
+  const message = forDealer
+    ? `Bonjour ${credit.name}, j'ai vu la maquette préparée pour ${forDealer}. Je souhaite en parler.`
+    : `Bonjour ${credit.name}, j'ai vu la démo ${siteConfig.name}. Je voudrais le même site pour ma concession.`;
   const href = `https://wa.me/${credit.whatsapp}?text=${encodeURIComponent(message)}`;
   // Sur la fiche véhicule, la barre d'actions mobile occupe aussi le bas de l'écran.
   const onVehiclePage = /^\/vehicules\/[^/]+$/.test(pathname);
@@ -64,10 +67,10 @@ export function DemoPitch() {
         <X size={16} aria-hidden />
       </button>
       <p className="pr-6 text-[11.5px] font-semibold tracking-wide text-copper uppercase">
-        Démo · concession fictive
+        {forDealer ? `Maquette pour ${forDealer}` : "Démo · concession fictive"}
       </p>
       <p className="mt-1.5 pr-4 text-[14px] leading-snug">
-        Ce site a été créé par{" "}
+        {forDealer ? "Cette maquette a été préparée par " : "Ce site a été créé par "}
         <a href={credit.portfolio} target="_blank" rel="noopener" className="font-semibold underline-offset-4 hover:underline">
           {credit.name}
         </a>
@@ -80,7 +83,7 @@ export function DemoPitch() {
         className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#1f7a4d] px-4 py-2.5 text-[14px] font-semibold text-white hover:bg-[#1a6942]"
       >
         <WhatsAppIcon className="h-[18px] w-[18px]" />
-        Le même site pour ma concession
+        {forDealer ? "Je veux ce site" : "Le même site pour ma concession"}
       </a>
     </aside>
   );

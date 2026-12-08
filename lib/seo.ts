@@ -13,7 +13,7 @@ export function organizationJsonLd() {
     url: siteConfig.url,
     image: `${siteConfig.url}/og-image.jpg`,
     telephone: contact.phoneHref,
-    email: contact.email,
+    ...(contact.email ? { email: contact.email } : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: contact.addressLine,

@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { siteConfig } from "@/lib/site-config";
+
+const [firstWord, ...otherWords] = siteConfig.name.split(/\s+/);
 
 /** Monogramme : un « A » réduit à deux traits et une ligne d'horizon cuivrée */
 export function LogoMark({ className = "" }: { className?: string }) {
@@ -14,11 +17,15 @@ export function LogoMark({ className = "" }: { className?: string }) {
 export function Logo({ tone = "light", className = "" }: { tone?: "light" | "dark"; className?: string }) {
   const text = tone === "light" ? "text-ivory" : "text-graphite";
   return (
-    <Link href="/" className={`group inline-flex items-center gap-2.5 ${className}`} aria-label="AUTOVISTA MOTORS, retour à l'accueil">
+    <Link href="/" className={`group inline-flex items-center gap-2.5 ${className}`} aria-label={`${siteConfig.name}, retour à l'accueil`}>
       <LogoMark className={`h-8 w-8 ${tone === "light" ? "text-ivory" : "text-graphite"} transition-transform duration-300 group-hover:-rotate-3`} />
       <span className={`flex flex-col leading-none ${text}`}>
-        <span className="text-[15px] font-extrabold tracking-[0.06em] [font-stretch:125%]">AUTOVISTA</span>
-        <span className="mt-0.5 text-[9.5px] font-semibold tracking-[0.42em] opacity-70 [font-stretch:110%]">MOTORS</span>
+        <span className="text-[15px] font-extrabold tracking-[0.06em] [font-stretch:125%]">{firstWord}</span>
+        {otherWords.length > 0 && (
+          <span className="mt-0.5 text-[9.5px] font-semibold tracking-[0.42em] opacity-70 [font-stretch:110%]">
+            {otherWords.join(" ")}
+          </span>
+        )}
       </span>
     </Link>
   );

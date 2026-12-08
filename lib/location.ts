@@ -1,7 +1,9 @@
 import { siteConfig } from "@/lib/site-config";
 
 const { contact } = siteConfig;
-const coords = `${contact.coordinates.lat},${contact.coordinates.lng}`;
+const coords = contact.mapQuery
+  ? encodeURIComponent(contact.mapQuery)
+  : `${contact.coordinates.lat},${contact.coordinates.lng}`;
 
 export function fullAddress(): string {
   return `${contact.addressLine}, ${contact.city}, ${contact.country}`;
@@ -23,7 +25,9 @@ export function directionsUrl(): string {
 }
 
 export function wazeUrl(): string {
-  return `https://waze.com/ul?ll=${coords}&navigate=yes`;
+  return contact.mapQuery
+    ? `https://waze.com/ul?q=${coords}&navigate=yes`
+    : `https://waze.com/ul?ll=${coords}&navigate=yes`;
 }
 
 /* -------- Ouvert / fermé en temps réel, dans le fuseau de la concession -------- */

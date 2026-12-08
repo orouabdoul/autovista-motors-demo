@@ -250,7 +250,7 @@ export default function HomePage() {
           </div>
           <Reveal className="lg:col-span-5">
             <h2 id="dealer-title" className="display-md text-[clamp(2rem,3.6vw,3.1rem)]">
-              La concession AUTOVISTA MOTORS
+              La concession {siteConfig.name}
             </h2>
             <p className="mt-5 text-[17px] leading-relaxed text-steel">
               Nous réunissons sur un même site la vente de véhicules neufs et d'occasion, l'importation sur demande et

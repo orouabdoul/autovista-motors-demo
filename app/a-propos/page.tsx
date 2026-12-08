@@ -54,7 +54,22 @@ export default function AboutPage() {
             <h2 id="story-title" className="display-md text-[clamp(1.9rem,3.4vw,2.9rem)]">
               Notre histoire
             </h2>
-            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-graphite/85">
+{siteConfig.preparedFor ? (
+              <>
+                <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-graphite/85">
+                  <p>
+                    Cette section raconte votre parcours : depuis quand vous vendez des véhicules, d'où ils viennent et ce
+                    qui fait la différence chez vous.
+                  </p>
+                  <p>Nous la rédigeons ensemble, avec vos mots, avant la mise en ligne.</p>
+                </div>
+                <DemoNotice className="mt-6">
+                  Emplacement réservé : aucun texte n'est attribué à {siteConfig.preparedFor} sans sa validation.
+                </DemoNotice>
+              </>
+            ) : (
+              <>
+                            <div className="mt-6 space-y-4 text-[17px] leading-relaxed text-graphite/85">
               <p>
                 {siteConfig.name} est née d'un constat simple : acheter un véhicule, neuf ou d'occasion, reste trop souvent
                 une affaire d'intuition. Annonces incomplètes, kilométrages incertains, démarches floues.
@@ -68,6 +83,8 @@ export default function AboutPage() {
               Texte de démonstration, à remplacer par l'histoire réelle de la concession. Aucune date, distinction ou
               référence n'est mentionnée tant qu'elle n'est pas confirmée.
             </DemoNotice>
+              </>
+            )}
           </Reveal>
         </div>
       </section>
@@ -119,7 +136,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Équipe */}
+      {/* Équipe : profils fictifs, masqués dans une maquette préparée pour un vrai concessionnaire */}
+      {!siteConfig.preparedFor && (
       <section aria-labelledby="team-title" className="bg-ivory-deep py-24 md:py-32">
         <div className="container-site">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -147,6 +165,7 @@ export default function AboutPage() {
           <DemoNotice className="mt-10">Profils fictifs de démonstration : prénoms et photos d'illustration (Unsplash).</DemoNotice>
         </div>
       </section>
+      )}
     </>
   );
 }

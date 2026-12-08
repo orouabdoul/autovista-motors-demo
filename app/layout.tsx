@@ -33,13 +33,13 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: siteConfig.name }],
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: ["/og-image.jpg"],
+    images: [siteConfig.ogImage],
   },
   // En mode démonstration, les annonces fictives ne doivent pas être indexées.
   robots: siteConfig.demoMode ? { index: false, follow: false } : { index: true, follow: true },

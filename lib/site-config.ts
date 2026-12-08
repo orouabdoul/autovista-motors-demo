@@ -9,9 +9,28 @@
  * disparaît automatiquement de l'accueil, de la page Services et du footer.
  */
 
+/**
+ * Maquette personnalisée pour un prospect : renseigner ces variables
+ * d'environnement (par ex. dans le projet Vercel) suffit à afficher le site
+ * au nom d'un concessionnaire, avec ses coordonnées publiques. Sans elles,
+ * le site reste la démonstration AUTOVISTA MOTORS.
+ * Les références restent littérales (process.env.NEXT_PUBLIC_…) pour que
+ * Next.js les injecte aussi dans le code exécuté par le navigateur.
+ */
+const dealerName = process.env.NEXT_PUBLIC_DEALER_NAME?.trim() || "";
+const dealerPhone = process.env.NEXT_PUBLIC_DEALER_PHONE?.trim() || "";
+const dealerWhatsapp = (process.env.NEXT_PUBLIC_DEALER_WHATSAPP ?? "").replace(/\D/g, "");
+
 export const siteConfig = {
-  name: "AUTOVISTA MOTORS",
-  shortName: "AUTOVISTA",
+  name: dealerName || "AUTOVISTA MOTORS",
+  shortName: (dealerName || "AUTOVISTA MOTORS").split(/\s+/)[0],
+  /**
+   * Nom du prospect pour qui la maquette a été préparée (vide pour la démo
+   * générale). Affiche un bandeau « maquette non officielle », masque
+   * l'équipe et l'histoire fictives.
+   */
+  preparedFor: dealerName,
+  ogImage: process.env.NEXT_PUBLIC_OG_IMAGE?.trim() || "/og-image.jpg",
   tagline: "Votre prochain véhicule commence ici.",
   description:
     "Concession automobile contemporaine : véhicules neufs et d'occasion, importation, reprise et accompagnement des acheteurs.",
@@ -43,19 +62,20 @@ export const siteConfig = {
   currencyLabel: "FCFA",
 
   contact: {
-    addressLine: "Boulevard de la Marina",
-    city: "Cotonou",
+    addressLine: process.env.NEXT_PUBLIC_DEALER_ADDRESS?.trim() || "Boulevard de la Marina",
+    city: process.env.NEXT_PUBLIC_DEALER_CITY?.trim() || "Cotonou",
     country: "Bénin",
-    phoneDisplay: "+229 01 00 00 00 00",
-    phoneHref: "+2290100000000",
+    phoneDisplay: dealerPhone || "+229 01 00 00 00 00",
+    phoneHref: dealerPhone ? `+${dealerPhone.replace(/\D/g, "")}` : "+2290100000000",
     /**
      * Numéro WhatsApp au format international, sans « + » ni espaces
      * (ex. « 22901XXXXXXXX »). Laissé vide en démonstration : les boutons
      * WhatsApp ouvrent alors l'application avec le message prérempli et
      * laissent choisir le destinataire.
      */
-    whatsappNumber: "",
-    email: "contact@autovista-motors.example",
+    whatsappNumber: dealerWhatsapp,
+    /** Vide : la ligne e-mail est masquée partout */
+    email: process.env.NEXT_PUBLIC_DEALER_EMAIL?.trim() || (dealerName ? "" : "contact@autovista-motors.example"),
     /**
      * Position de l'épingle sur la carte. En démonstration : un point du
      * Boulevard de la Marina. À remplacer par la position exacte du showroom
@@ -69,6 +89,11 @@ export const siteConfig = {
      * Sinon, les boutons ouvrent Google Maps sur les coordonnées ci-dessus.
      */
     googleMapsUrl: "",
+    /**
+     * Adresse en texte pour la carte, si les coordonnées exactes ne sont pas
+     * connues (ex. « Parc GTS, Èkpè, Bénin »). Prioritaire sur `coordinates`.
+     */
+    mapQuery: process.env.NEXT_PUBLIC_DEALER_MAP_QUERY?.trim() || "",
   },
 
   /** Fuseau horaire de la concession (calcul « ouvert / fermé ») */

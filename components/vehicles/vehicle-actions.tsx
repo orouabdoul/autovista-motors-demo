@@ -9,6 +9,7 @@ import { TestDriveForm, type VehicleOption } from "@/components/forms/test-drive
 import { FavoriteButton } from "@/components/vehicles/favorite-button";
 import { CompareToggle } from "@/components/vehicles/compare-toggle";
 import { ShareButton } from "@/components/vehicles/share-button";
+import { siteConfig } from "@/lib/site-config";
 import { formatPrice } from "@/lib/format";
 import { absoluteUrl, vehicleWhatsappMessage, whatsappLink } from "@/lib/whatsapp";
 import type { Vehicle } from "@/lib/types";
@@ -35,7 +36,7 @@ export function VehicleActions({ vehicle: v, options }: { vehicle: Vehicle; opti
         </ExternalButtonLink>
         <div className="grid grid-cols-2 gap-3">
           <CompareToggle id={v.id} label={label} variant="button" />
-          <ShareButton title={`${label} ${v.version} | AUTOVISTA MOTORS`} text={`${label} ${v.version} (${v.year}), ${formatPrice(v.price)}`} path={path} />
+          <ShareButton title={`${label} ${v.version} | ${siteConfig.name}`} text={`${label} ${v.version} (${v.year}), ${formatPrice(v.price)}`} path={path} />
         </div>
         <FavoriteButton id={v.id} label={label} variant="inline" />
       </div>

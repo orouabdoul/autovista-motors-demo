@@ -19,7 +19,9 @@ export function DemoNotice({
       <Info size={15} className="mt-0.5 shrink-0 text-copper" aria-hidden />
       <span>
         {children ??
-          "Site de démonstration : véhicules, prix, kilométrages et coordonnées sont fictifs. Aucune annonce ne correspond à un véhicule disponible."}
+          (siteConfig.preparedFor
+            ? `Maquette préparée pour ${siteConfig.preparedFor} : les véhicules, prix et kilométrages sont des exemples. Aucune annonce ne correspond à un véhicule disponible.`
+            : "Site de démonstration : véhicules, prix, kilométrages et coordonnées sont fictifs. Aucune annonce ne correspond à un véhicule disponible.")}
       </span>
     </p>
   );
