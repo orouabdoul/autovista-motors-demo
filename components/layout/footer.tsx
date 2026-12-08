@@ -119,7 +119,23 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-4 pt-8 text-[13px] text-mist md:flex-row md:items-center md:justify-between">
-          <p>© {siteConfig.name}. Tous droits réservés.</p>
+          <div className="space-y-1">
+            <p>© {siteConfig.name}. Tous droits réservés.</p>
+            {siteConfig.credit.showInFooter && (
+              <p>
+                Site créé par{" "}
+                <a
+                  href={siteConfig.credit.portfolio}
+                  target="_blank"
+                  rel="noopener"
+                  className="text-ivory underline-offset-4 hover:underline"
+                >
+                  {siteConfig.credit.name}
+                </a>
+                , {siteConfig.credit.role.toLowerCase()}
+              </p>
+            )}
+          </div>
           {siteConfig.demoMode && (
             <p className="max-w-2xl md:text-right">
               Site de démonstration. Véhicules, prix et coordonnées fictifs ; photos d'illustration (Unsplash).{" "}
