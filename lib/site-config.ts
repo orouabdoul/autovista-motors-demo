@@ -25,6 +25,20 @@ export const siteConfig = {
    */
   demoMode: true,
 
+  /**
+   * Créateur du site. En démonstration, une carte discrète propose aux
+   * concessionnaires de demander le même site (WhatsApp du créateur).
+   * La signature apparaît aussi en bas de page ; `showInFooter: false` la retire.
+   */
+  credit: {
+    name: "Amadou Issiaka Abdoulaye",
+    role: "Développeur web & mobile",
+    portfolio: "https://amadouissiaka.vercel.app",
+    /** Format international sans « + » ni espaces */
+    whatsapp: "2290159000892",
+    showInFooter: true,
+  },
+
   currency: "XOF",
   currencyLabel: "FCFA",
 
