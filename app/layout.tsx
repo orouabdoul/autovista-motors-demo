@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileContactBar } from "@/components/layout/mobile-contact-bar";
+import { DemoPitch } from "@/components/ui/demo-pitch";
 import { AppProviders } from "@/components/providers/app-providers";
 import { siteConfig } from "@/lib/site-config";
 import { organizationJsonLd } from "@/lib/seo";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </main>
           <Footer />
           <MobileContactBar />
+          <DemoPitch />
         </AppProviders>
         <script
           type="application/ld+json"
